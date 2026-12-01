@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Medical 3D Protein Modeling — Student Portal</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --accent: #e11d48;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #0f172a;
+            --code-text: #38bdf8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            max-width: 720px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-size: 1.05rem;
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 2rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin: 1.25rem 0 0.5rem 0;
+        }
+
+        .briefing-box {
+            background-color: #ffe4e6;
+            border-left: 4px solid var(--accent);
+            padding: 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1rem;
+        }
+
+        .briefing-box strong {
+            color: #9f1239;
+        }
+
+        .id-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .id-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #f8fafc;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .id-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .id-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+
+        .id-code {
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: #e0e7ff;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 0.25rem;
+        }
+
+        .copy-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.45rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.97);
+        }
+
+        .copy-btn.copied {
+            background-color: #059669;
+        }
+
+        ol.steps {
+            padding-left: 1.5rem;
+        }
+
+        ol.steps li {
+            margin-bottom: 0.7rem;
+        }
+
+        .tip-box {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 0.9rem 1.1rem;
+            margin-top: 1rem;
+            font-size: 0.92rem;
+            color: #1e40af;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: white;
+            text-decoration: none;
+            padding: 0.45rem 0.95rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin: 0.35rem 0.35rem 0.35rem 0;
+        }
+
+        .btn-link:hover {
+            background-color: var(--primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            text-align: left;
+            font-size: 0.92rem;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        td input, td select, textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        td input:focus, td select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        .question-block {
+            margin-top: 1.25rem;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .question-block label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        /* Validation Highlighting */
+        .field-correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+            font-weight: 600;
+        }
+
+        .field-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+            font-weight: 600;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 0.85rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-check {
+            background-color: #059669;
+            color: white;
+            border: none;
+            padding: 0.65rem 1.35rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(5, 150, 105, 0.25);
+            transition: background-color 0.2s;
+        }
+
+        .btn-check:hover {
+            background-color: #047857;
+        }
+
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: #334155;
+            border: none;
+            padding: 0.65rem 1.1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-reset:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn-secondary {
+            background-color: #475569;
+            color: white;
+            border: none;
+            padding: 0.65rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background-color: #334155;
+        }
+
+        #feedback-banner {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .feedback-pass {
+            background-color: #dcfce7;
+            border: 1px solid #16a34a;
+            color: #14532d;
+        }
+
+        .feedback-partial {
+            background-color: #fef3c7;
+            border: 1px solid #d97706;
+            color: #92400e;
+        }
+
+        @media print {
+            .copy-btn, .action-bar, .btn-link {
+                display: none !important;
+            }
+            body {
+                background: white;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">Practical Session 2 &bull; 50 Minutes</div>
+    <h1>Module 3: Medical 3D Protein Modeling</h1>
+    <p>Structural Pathophysiology of Sickle Cell Disease (HBB E6V) Using UniProt &amp; RCSB PDB Mol*</p>
+</header>
+
+<div class="container">
+
+    <!-- CLINICAL BRIEFING -->
+    <section class="card">
+        <h2>1. Clinical Case Briefing</h2>
+        <div class="briefing-box">
+            <strong>CLINICAL CONSULTATION #MED-2026-412:</strong> A 9-year-old patient presents to the emergency department with acute chest pain, severe fatigue, and vaso-occlusive joint pain triggered by dehydration and mild hypoxia. Peripheral blood smear microscopy reveals rigid, crescent-shaped red blood cells.
+        </div>
+        <p>Targeted Sanger sequencing of the patient's <strong>HBB</strong> gene (Hemoglobin subunit beta) reveals a homozygous single-nucleotide substitution (<code>GAG &rarr; GTG</code>) at codon 6. Your structural biology team will map this mutation onto the 3D atomic structure of human hemoglobin to determine how a single amino acid change causes red blood cells to sickle.</p>
+    </section>
+
+    <!-- ACCESSION IDS -->
+    <section class="card">
+        <h2>2. Target Database Accession Codes</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">Use the quick-copy buttons below to copy the exact protein and 3D structure identifiers into UniProt and RCSB PDB.</p>
+
+        <div class="id-grid">
+            <div class="id-card">
+                <div>
+                    <div class="id-header">
+                        <span class="id-label">UniProtKB Sequence ID</span>
+                        <button class="copy-btn" onclick="copyText('P68871', this)">Copy ID</button>
+                    </div>
+                    <div class="id-code">P68871</div>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">Human Hemoglobin subunit beta (<em>Homo sapiens</em>) reference sequence &amp; variant annotations.</p>
+            </div>
+
+            <div class="id-card">
+                <div>
+                    <div class="id-header">
+                        <span class="id-label">Mutant 3D Structure (PDB)</span>
+                        <button class="copy-btn" onclick="copyText('2HBS', this)">Copy ID</button>
+                    </div>
+                    <div class="id-code">2HBS</div>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">X-ray crystal structure of Deoxyhemoglobin S (Sickle-cell mutant tetramers).</p>
+            </div>
+
+            <div class="id-card">
+                <div>
+                    <div class="id-header">
+                        <span class="id-label">Wild-Type 3D Structure (PDB)</span>
+                        <button class="copy-btn" onclick="copyText('1A3N', this)">Copy ID</button>
+                    </div>
+                    <div class="id-code">1A3N</div>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">X-ray crystal structure of normal human Deoxyhemoglobin (Wild-type control).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKFLOW -->
+    <section class="card">
+        <h2>3. Step-by-Step Modeling Protocol</h2>
+
+        <h3>Phase A: Sequence &amp; Natural Variant Inspection (UniProt)</h3>
+        <ol class="steps">
+            <li>Open UniProt in a new tab: <a href="https://www.uniprot.org/uniprotkb/P68871/entry" target="_blank" rel="noopener" class="btn-link">Open UniProt Entry P68871 &nearr;</a></li>
+            <li>Scroll to the <strong>Sequence</strong> section and note the full precursor length (147 amino acids, which includes the initiator Methionine at position 1 that is cleaved off in mature hemoglobin).</li>
+            <li>Navigate to <strong>Pathology &amp; Biotech &rarr; Natural variants</strong> and locate variant <strong>E7V</strong> (historically numbered <strong>E6V</strong> in clinical genetics).</li>
+            <li>Compare the side-chain chemistry of the wild-type residue versus the mutant residue.</li>
+        </ol>
+
+        <h3>Phase B: 3D Polymerization &amp; Surface Mapping (RCSB PDB Mol*)</h3>
+        <ol class="steps">
+            <li>Launch the mutant 3D structure in RCSB PDB: <a href="https://www.rcsb.org/3d-view/2HBS" target="_blank" rel="noopener" class="btn-link">Open 2HBS in Mol* 3D Viewer &nearr;</a></li>
+            <li>Observe the quaternary assembly: <code>2HBS</code> captures <strong>two</strong> hemoglobin tetramers interacting side-by-side inside the crystal lattice.</li>
+            <li>In the top sequence bar inside Mol*, select <strong>Chain B</strong> (Beta globin chain) and click residue <strong>6 (VAL)</strong> to zoom directly onto the mutation site.</li>
+            <li>Inspect the local environment around <strong>Valine 6</strong>:
+                <ul>
+                    <li>Note whether residue 6 is buried inside the protein core or exposed on the <strong>outer surface</strong>.</li>
+                    <li>Observe how Valine 6 on Chain B inserts directly into a hydrophobic acceptor pocket (formed by <strong>Phe-85</strong> and <strong>Leu-88</strong>) on the neighboring hemoglobin tetramer.</li>
+                </ul>
+            </li>
+            <li>Open the wild-type structure in a second tab for comparison: <a href="https://www.rcsb.org/3d-view/1A3N" target="_blank" rel="noopener" class="btn-link">Open 1A3N (Normal Hb) in Mol* &nearr;</a></li>
+            <li>Select <strong>Chain B</strong> and click residue <strong>6 (GLU)</strong>. Notice how the wild-type Glutamate side chain projects freely into the surrounding solvent instead of binding an adjacent tetramer.</li>
+        </ol>
+
+        <div class="tip-box">
+            <strong>Mol* Viewer Controls:</strong> Left-click + drag to <strong>Rotate</strong> &bull; Right-click + drag to <strong>Pan</strong> &bull; Scroll wheel to <strong>Zoom</strong>. If you get lost inside the protein, click the <strong>Reset Camera</strong> button on the top-right vertical toolbar.
+        </div>
+    </section>
+
+    <!-- STUDENT LOG -->
+    <section class="card">
+        <h2>4. Structural Analysis Log (Self-Checking Worksheet)</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Complete the structural comparison table and clinical analysis below, then click <strong>Check Answers</strong>. Correct entries turn <span style="color:#16a34a; font-weight:700;">green</span> and incorrect entries turn <span style="color:#dc2626; font-weight:700;">red</span>.</p>
+
+        <div style="overflow-x: auto;">
+            <table id="modeling-table">
+                <thead>
+                    <tr>
+                        <th style="width: 34%;">Structural / Biochemical Parameter</th>
+                        <th style="width: 33%;">Wild-Type Hemoglobin (1A3N)</th>
+                        <th style="width: 33%;">Sickle-Cell Hemoglobin S (2HBS)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Mature Codon 6 Amino Acid</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">(Name or 3-letter code)</span></td>
+                        <td><input type="text" id="wt-aa" placeholder="e.g., Glutamic acid / Glu"></td>
+                        <td><input type="text" id="mut-aa" placeholder="e.g., Valine / Val"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Side-Chain Chemical Property</strong></td>
+                        <td>
+                            <select id="wt-chem">
+                                <option value="">-- Select Property --</option>
+                                <option value="hydrophilic-neg">Hydrophilic (Negatively Charged)</option>
+                                <option value="hydrophobic">Hydrophobic (Nonpolar)</option>
+                                <option value="hydrophilic-pos">Hydrophilic (Positively Charged)</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="mut-chem">
+                                <option value="">-- Select Property --</option>
+                                <option value="hydrophilic-neg">Hydrophilic (Negatively Charged)</option>
+                                <option value="hydrophobic">Hydrophobic (Nonpolar)</option>
+                                <option value="hydrophilic-pos">Hydrophilic (Positively Charged)</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. 3D Location on Beta Subunit</strong></td>
+                        <td>
+                            <select id="wt-loc">
+                                <option value="">-- Select Location --</option>
+                                <option value="surface">Exterior Surface (Solvent-exposed)</option>
+                                <option value="core">Buried Hydrophobic Core</option>
+                                <option value="heme">Inside Heme Iron Pocket</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="mut-loc">
+                                <option value="">-- Select Location --</option>
+                                <option value="surface">Exterior Surface (Solvent-exposed)</option>
+                                <option value="core">Buried Hydrophobic Core</option>
+                                <option value="heme">Inside Heme Iron Pocket</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Behavior in Deoxygenated Blood</strong></td>
+                        <td>
+                            <select id="wt-beh">
+                                <option value="">-- Select Behavior --</option>
+                                <option value="soluble">Remains soluble; repels neighboring tetramers</option>
+                                <option value="polymerizes">Docks into Phe-85/Leu-88 pocket &amp; forms rigid fibers</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="mut-beh">
+                                <option value="">-- Select Behavior --</option>
+                                <option value="soluble">Remains soluble; repels neighboring tetramers</option>
+                                <option value="polymerizes">Docks into Phe-85/Leu-88 pocket &amp; forms rigid fibers</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="question-block">
+            <label for="q-oxygen">5. Oxygen Dependence: Why does polymerization occur specifically in the <em>deoxygenated</em> (T-state) form rather than when hemoglobin is fully oxygenated (R-state)?</label>
+            <select id="q-oxygen">
+                <option value="">-- Select the Best Structural Explanation --</option>
+                <option value="pocket-exposed">Deoxygenation triggers a conformational shift that exposes the hydrophobic acceptor pocket (Phe-85/Leu-88) on adjacent tetramers.</option>
+                <option value="valine-cleaved">Oxygen binding chemically cleaves Valine-6 off the beta chain.</option>
+                <option value="iron-rusts">Low oxygen causes heme iron to oxidize and melt the alpha helices.</option>
+            </select>
+        </div>
+
+        <div class="question-block">
+            <label for="q-drug">6. Structure-Based Drug Design: Based on your 3D inspection, how does an anti-sickling drug like <em>Voxelotor</em> prevent red blood cell sickling?</label>
+            <select id="q-drug">
+                <option value="">-- Select Mechanism of Action --</option>
+                <option value="stabilize-r">Binds hemoglobin and stabilizes the oxygenated (R-state) conformation, keeping the hydrophobic acceptor pocket closed.</option>
+                <option value="dna-edit">Rewrites the patient's bone marrow DNA directly inside circulating red blood cells.</option>
+                <option value="chelator">Strips iron ions out of the heme group so hemoglobin cannot fold.</option>
+            </select>
+        </div>
+
+        <div id="feedback-banner"></div>
+
+        <div class="action-bar">
+            <button class="btn-check" onclick="checkAnswers()">Check Answers</button>
+            <button class="btn-reset" onclick="resetHighlights()">Clear Highlights</button>
+            <button class="btn-secondary" onclick="window.print()">Print / Save Report as PDF</button>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    function copyText(textToCopy, button) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const originalText = button.innerText;
+            button.innerText = "Copied!";
+            button.classList.add("copied");
+            setTimeout(() => {
+                button.innerText = originalText;
+                button.classList.remove("copied");
+            }, 2000);
+        }).catch(() => {
+            alert("Failed to copy ID. Please copy manually: " + textToCopy);
+        });
+    }
+
+    function normalizeText(str) {
+        return str.trim().toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ");
+    }
+
+    function checkAnswers() {
+        const wtAccepted = ["glutamic acid", "glutamate", "glu", "e", "glutamic"];
+        const mutAccepted = ["valine", "val", "v"];
+
+        const checks = [
+            {
+                el: document.getElementById("wt-aa"),
+                ok: wtAccepted.includes(normalizeText(document.getElementById("wt-aa").value))
+            },
+            {
+                el: document.getElementById("mut-aa"),
+                ok: mutAccepted.includes(normalizeText(document.getElementById("mut-aa").value))
+            },
+            {
+                el: document.getElementById("wt-chem"),
+                ok: document.getElementById("wt-chem").value === "hydrophilic-neg"
+            },
+            {
+                el: document.getElementById("mut-chem"),
+                ok: document.getElementById("mut-chem").value === "hydrophobic"
+            },
+            {
+                el: document.getElementById("wt-loc"),
+                ok: document.getElementById("wt-loc").value === "surface"
+            },
+            {
+                el: document.getElementById("mut-loc"),
+                ok: document.getElementById("mut-loc").value === "surface"
+            },
+            {
+                el: document.getElementById("wt-beh"),
+                ok: document.getElementById("wt-beh").value === "soluble"
+            },
+            {
+                el: document.getElementById("mut-beh"),
+                ok: document.getElementById("mut-beh").value === "polymerizes"
+            },
+            {
+                el: document.getElementById("q-oxygen"),
+                ok: document.getElementById("q-oxygen").value === "pocket-exposed"
+            },
+            {
+                el: document.getElementById("q-drug"),
+                ok: document.getElementById("q-drug").value === "stabilize-r"
+            }
+        ];
+
+        let correctCount = 0;
+        checks.forEach(item => {
+            item.el.classList.remove("field-correct", "field-wrong");
+            item.el.classList.add(item.ok ? "field-correct" : "field-wrong");
+            if (item.ok) correctCount++;
+        });
+
+        const banner = document.getElementById("feedback-banner");
+        banner.style.display = "block";
+        if (correctCount === checks.length) {
+            banner.className = "feedback-pass";
+            banner.innerText = `All ${correctCount} / ${checks.length} structural and clinical analysis items are correct! Ready to export report.`;
+        } else {
+            banner.className = "feedback-partial";
+            banner.innerText = `Score: ${correctCount} / ${checks.length} correct. Review the fields highlighted in red and re-inspect residue 6 in Mol*.`;
+        }
+    }
+
+    function resetHighlights() {
+        document.querySelectorAll("#modeling-table input, #modeling-table select, .question-block select").forEach(el => {
+            el.classList.remove("field-correct", "field-wrong");
+        });
+        const banner = document.getElementById("feedback-banner");
+        banner.style.display = "none";
+    }
+</script>
+
+</body>
+</html>
