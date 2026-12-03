@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Bioinformatics &amp; Protein Folding — Interactive Lecture</title>
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-slide: #111827;
+            --bg-card: #1e293b;
+            --cyan: #06b6d4;
+            --blue: #3b82f6;
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --purple: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(148, 163, 184, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        /* Top Navigation Bar */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 13, 22, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.85rem 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(6, 182, 212, 0.15);
+            color: #38bdf8;
+            text-decoration: none;
+            padding: 0.45rem 1rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .home-btn:hover {
+            background: rgba(6, 182, 212, 0.28);
+            color: #ffffff;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mode-btn {
+            background: #1e293b;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.45rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .mode-btn.active {
+            background: var(--cyan);
+            color: #090d16;
+            border-color: var(--cyan);
+        }
+
+        /* Slide Container */
+        .deck-container {
+            max-width: 1060px;
+            margin: 2rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .slide {
+            background: var(--bg-slide);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2.25rem;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
+        }
+
+        .slide-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .section-tag {
+            color: var(--cyan);
+            background: rgba(6, 182, 212, 0.12);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            font-weight: 700;
+        }
+
+        .slide-num {
+            color: var(--text-muted);
+        }
+
+        .slide h1 {
+            font-size: clamp(2rem, 4vw, 2.9rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #ffffff 0%, #38bdf8 60%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide h2 {
+            font-size: 1.75rem;
+            color: #ffffff;
+            margin-bottom: 1.25rem;
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 760px;
+        }
+
+        /* Grids & Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .step-badge {
+            display: inline-block;
+            font-family: "Fira Code", monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.25rem;
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--cyan);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.05em;
+        }
+
+        .pill-hydrophilic {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .pill-hydrophobic {
+            background: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* Sequence Alignment Box */
+        .seq-box {
+            background: #050811;
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            overflow-x: auto;
+            margin: 1.25rem 0;
+        }
+
+        .seq-match { color: #34d399; font-weight: 700; }
+        .seq-mismatch { color: #fb7185; font-weight: 700; background: rgba(244, 63, 94, 0.2); padding: 0 3px; border-radius: 3px; }
+
+        /* Metric Highlight Cards */
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-family: "Fira Code", monospace;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--emerald);
+            margin-bottom: 0.35rem;
+        }
+
+        .metric-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            color: #ffffff;
+        }
+
+        /* pLDDT Confidence Bars */
+        .plddt-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 1.1rem;
+            border-radius: 8px;
+            margin-bottom: 0.65rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .plddt-vhigh { background: #1e3a8a; color: #dbeafe; border-left: 6px solid #3b82f6; }
+        .plddt-conf  { background: #0284c7; color: #f0f9ff; border-left: 6px solid #38bdf8; }
+        .plddt-low   { background: #854d0e; color: #fef9c3; border-left: 6px solid #facc15; }
+        .plddt-vlow  { background: #9a3412; color: #ffedd5; border-left: 6px solid #fb923c; }
+
+        /* Presentation Mode Controls */
+        body.presentation-mode .slide {
+            display: none;
+            min-height: 72vh;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        body.presentation-mode .slide.active-slide {
+            display: flex;
+        }
+
+        .pres-controls {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        body.presentation-mode .pres-controls {
+            display: flex;
+        }
+
+        .nav-arrow {
+            background: var(--cyan);
+            color: #090d16;
+            border: none;
+            padding: 0.65rem 1.35rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-arrow:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.75rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 0.75rem 1.35rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: transform 0.2s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .cta-lab1 { background: var(--emerald); color: #022c22; }
+        .cta-lab2 { background: var(--purple); color: #ffffff; }
+
+        @media print {
+            .top-bar, .pres-controls { display: none !important; }
+            body { background: white; color: black; }
+            .slide { display: block !important; background: white; color: black; border: 1px solid #ccc; page-break-after: always; box-shadow: none; }
+            .slide h1, .slide h2, .info-card h3 { color: black; -webkit-text-fill-color: black; }
+            .info-card, table { background: #f8fafc; border: 1px solid #cbd5e1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <a href="https://naqib-stack.github.io/BioinfoWorkshop/home.html" class="home-btn">Home</a>
+    <div style="font-family: 'Fira Code', monospace; font-size: 0.85rem; color: var(--cyan); font-weight: 700;">
+        MODULE 1 // 60-MINUTE LECTURE
+    </div>
+    <div class="nav-controls">
+        <button id="btn-scroll" class="mode-btn active" onclick="setMode('scroll')">Scroll View</button>
+        <button id="btn-pres" class="mode-btn" onclick="setMode('pres')">Slide Deck Mode</button>
+        <button class="mode-btn" onclick="window.print()">Print / PDF</button>
+    </div>
+</div>
+
+<main class="deck-container">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active-slide">
+        <div class="slide-meta">
+            <span class="section-tag">Module 1 &bull; 60-Minute Lecture</span>
+            <span class="slide-num">Slide 01 / 12</span>
+        </div>
+        <h1>From Genetic Code to 3D Machines</h1>
+        <p class="lead">Information pipelines, biological sequence repositories, BLAST sequence alignment, and AI-driven 3D protein structure prediction.</p>
+        <div class="grid-3" style="margin-top: 2rem;">
+            <div class="info-card">
+                <span class="step-badge">PART 01</span>
+                <h3>Central Dogma</h3>
+                <p>How digital nucleotide code translates into physical 3D molecular machinery.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">PART 02</span>
+                <h3>Alignment &amp; BLAST</h3>
+                <p>Searching billions of sequences in seconds using seed-and-extend heuristics.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">PART 03</span>
+                <h3>3D Folding &amp; AI</h3>
+                <p>Protein structural hierarchy and AlphaFold confidence scoring (pLDDT).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: CENTRAL DOGMA -->
+    <section class="slide">
+        <div class="slide-meta">
+            <span class="section-tag">Section 1 &bull; Information Pipeline</span>
+            <span class="slide-num">Slide 02 / 12</span>
+        </div>
+        <h2>The Central Dogma Pipeline</h2>
+        <p class="lead">Biological systems operate as a directional information-processing pipeline from archival storage to active structural machinery.</p>
+        <div class="grid-3">
+            <div class="info-card">
+                <span class="step-badge">01 // ARCHIVAL CODE</span>
+                <h3>DNA</h3>
+                <p>Double-stranded long-term genetic storage written in a <strong>4-letter alphabet</strong>: <code>A, T, C, G</code>.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">02 // WORKING COPY</span>
+                <h3>mRNA</h3>
+                <p>Transient single-stranded messenger transcript copied from DNA and read by ribosomes.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">03 // 3D MACHINE</span>
+                <h3>Protein</h3>
+                <p>Folded polypeptide chains built from a <strong>20-letter amino acid alphabet</strong> that perform cellular work.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: MUTATIONS -->
+    <section class="slide">
+        <div class="slide-meta">
+            <span class="section-tag">Section 1 &bull; Genetic Mutations</span>
+            <span class="slide-num">Slide 03 / 12</span>
+        </div>
+        <h2>Why Sequence Changes Matter</h2>
+        <p class="lead">A single base substitution in DNA can either leave the protein untouched or drastically alter its surface chemistry.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Mutation Type</th>
+                    <th>DNA / mRNA Codon</th>
+                    <th>Encoded Amino Acid</th>
+                    <th>Side-Chain Chemistry</th>
+                    <th>Structural Consequence</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Wild-Type (Normal)</strong></td>
+                    <td><code>GAG</code></td>
+                    <td>Glutamate (Glu)</td>
+                    <td><span class="pill-hydrophilic">Hydrophilic</span></td>
+                    <td>Normal soluble folding in aqueous blood plasma.</td>
+                </tr>
+                <tr>
+                    <td><strong>Silent Mutation</strong></td>
+                    <td><code>GAG &rarr; GAA</code></td>
+                    <td>Glutamate (Glu)</td>
+                    <td><span class="pill-hydrophilic">Hydrophilic</span></td>
+                    <td>Encodes identical Glutamate residue; no structural impact.</td>
+                </tr>
+                <tr>
+                    <td><strong>Missense Mutation</strong></td>
+                    <td><code>GAG &rarr; GUG</code></td>
+                    <td>Valine (Val)</td>
+                    <td><span class="pill-hydrophobic">Hydrophobic</span></td>
+                    <td>Hydrophobic swap creates a "sticky patch" that triggers protein clumping (Sickle Cell).</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SLIDE 4: DATA EXPLOSION -->
+    <section class="slide">
+        <div class="slide-meta">
+            <span class="section-tag">Section 2 &bull; Bioinformatics Scale</span>
+            <span class="slide-num">Slide 04 / 12</span>
+        </div>
+        <h2>The Genomic Data Explosion</h2>
+        <p class="lead">DNA sequencing costs dropped faster than Moore's Law, generating billions of sequences that require computational algorithms to store and interpret.</p>
+        <div class="grid-3">
+            <div class="info-card">
+                <span class="step-badge">2001 // HUMAN GENOME PROJECT</span>
+                <h3>$100,000,000</h3>
+                <p>First human genome assembly required international consortia and over a decade of effort.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">2008 // NEXT-GEN SEQUENCING</span>
+                <h3>$100,000</h3>
+                <p>Massively parallel short-read sequencing reduced genome costs by three orders of magnitude.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">TODAY // CLINICAL ROUTINE</span>
+                <h3>&lt; $500</h3>
+                <p>Routine clinical and wildlife sequencing generates petabytes of unannotated biological data.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: BIG THREE DATABASES -->
+    <section class="slide">
+        <div class="slide-meta">
+            <span class="section-tag">Section 2 &bull; Core Repositories</span>
+            <span class="slide-num">Slide 05 / 12</span>
+        </div>
+        <h2>The "Big Three" Biological Databases</h2>
+        <p class="lead">Modern bioinformatics relies on three synchronized global repositories linking genes, protein functions, and 3D atomic coordinates.</p>
+        <div class="grid-3">
+            <div class="info-card">
+                <span class="step-badge">NUCLEOTIDES</span>
+                <h3>GenBank (NCBI)</h3>
+                <p>Comprehensive archival repository of raw DNA and RNA sequences submitted worldwide.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">PROTEIN SEQUENCES</span>
+                <h3>UniProt</h3>
+                <p>Expert-curated protein sequences, domain annotations, disease variants, and catalytic sites.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">3D STRUCTURES</span>
+                <h3>PDB (Protein Data Bank)</h3>
+                <p>Global archive of experimental 3D atomic coordinates solved via X-ray, NMR, and Cryo-EM.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: SEQUENCE ALIGNMENT -->
+    <section class="slide">
+        <div class="slide-meta">
+            <span class="section-tag">Section 3 &bull; Evolutionary Homology</span>
+            <span class="slide-num">Slide 06 / 12</span>
+        </div>
+        <h2>Sequence Alignment &amp; Conservation</h2>
+        <p class="lead">Aligning sequences across species reveals evolutionary homology and pinpoints functionally critical amino acids.</p>
+        <div class="seq-box">
+            <div>HUMAN: &nbsp;M V L S P A <span class="seq-mismatch">D</span> K T N V K</div>
+            <div>MATCH: &nbsp;<span class="seq-match">| | | | | |</span> &nbsp; <span class="seq-match">| | | | |</span></div>
+            <div>MOUSE: &nbsp;M V L S P A <span class="seq-mismatch">E</span> K T N V K</div>
+        </div>
+        <div class="grid-2">
+            <div class="info-card">
+                <span class="step-badge">EVOLUTIONARY CONSTRAINT</span>
+                <h3>Conserved Regions (<code>|</code>)</h3>
+                <p>Identical residues preserved across millions of years of evolution—typically essential for folding or active-site catalysis.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">EVOLUTIONARY DRIFT</span>
+                <h3>Variable Regions</h3>
+                <p>Positions that tolerate conservative substitutions (e.g., Aspartate <code>D</code> &harr; Glutamate <code>E</code>) without losing biological function.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: PAIRWISE VS MSA -->
+    <section class="slide">
+        <div class="slide-meta">
+            <span class="section-tag">Section 3 &bull; Alignment Scope</span>
+            <span class="slide-num">Slide 07 / 12</span>
+        </div>
+        <h2>Pairwise vs. Multiple Sequence Alignment (MSA)</h2>
+        <div class="grid-2">
+            <div class="info-card">
+                <span class="step-badge">1-TO-1 COMPARISON</span>
+                <h3>Pairwise Alignment</h3>
+                <ul style="padding-left: 1.25rem; color: var(--text-muted); margin-top: 0.75rem;">
+                    <li style="margin-bottom: 0.5rem;"><strong>Scope:</strong> Compares exactly two sequences side-by-side.</li>
+                    <li><strong>Goal:</strong> Rapid database searching (BLAST) and similarity scoring.</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">MANY-TO-MANY COMPARISON</span>
+                <h3>Multiple Sequence Alignment (MSA)</h3>
+                <ul style="padding-left: 1.25rem; color: var(--text-muted); margin-top: 0.75rem;">
+                    <li style="margin-bottom: 0.5rem;"><strong>Scope:</strong> Aligns dozens or hundreds of homologous sequences simultaneously.</li>
+                    <li><strong>Goal:</strong> Builds phylogenetic family trees and identifies conserved active-site motifs.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 8: HOW BLAST WORKS -->
+    <section class="slide">
+        <div class="slide-meta">
+            <span class="section-tag">Section 3 &bull; Search Algorithm</span>
+            <span class="slide-num">Slide 08 / 12</span>
+        </div>
+        <h2>How BLAST Works: Seed-and-Extend</h2>
+        <p class="lead">Comparing every letter against billions of database bases is too slow. BLAST uses a 3-step heuristic to find matches in seconds.</p>
+        <div class="grid-3">
+            <div class="info-card">
+                <span class="step-badge">STEP 1 // SEED</span>
+                <h3>Break Into Words</h3>
+                <p>Splits your query sequence into short overlapping "words" (e.g., 11-base DNA words or 3-amino-acid protein words).</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">STEP 2 // MATCH</span>
+                <h3>Find Exact Hits</h3>
+                <p>Scans a pre-indexed database lookup table to locate exact matches to those short seed words.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">STEP 3 // EXTEND</span>
+                <h3>Grow Outward</h3>
+                <p>Expands the alignment left and right from each seed hit until the cumulative alignment score drops below a threshold.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 9: READING BLAST RESULTS -->
+    <section class="slide">
+        <div class="slide-meta">
+            <span class="section-tag">Section 3 &bull; Crucial for Practical 1</span>
+            <span class="slide-num">Slide 09 / 12</span>
+        </div>
+        <h2>Reading Your BLAST Results</h2>
+        <p class="lead">Always evaluate these three statistical metrics before trusting a species or gene identification.</p>
+        <div class="grid-3">
+            <div class="metric-card">
+                <div class="metric-val">100%</div>
+                <div class="metric-title">Query Cover</div>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">Percentage of your input sequence length that overlaps with the database hit.</p>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val">&gt;98%</div>
+                <div class="metric-title">Percent Identity</div>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">Fraction of exact matching bases within the alignment; &gt;98% typically confirms same-species DNA barcodes.</p>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val">0.0</div>
+                <div class="metric-title">E-value (Expect)</div>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">Number of false-positive hits expected purely by chance. <strong>Lower is better</strong> (<code>0.0</code> = virtually certain match).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 10: PROTEIN STRUCTURAL HIERARCHY -->
+    <section class="slide">
+        <div class="slide-meta">
+            <span class="section-tag">Section 4 &bull; Structural Hierarchy</span>
+            <span class="slide-num">Slide 10 / 12</span>
+        </div>
+        <h2>Four Levels of Protein Structure</h2>
+        <div class="grid-2">
+            <div class="info-card">
+                <span class="step-badge">LEVEL 01</span>
+                <h3>1. Primary Structure</h3>
+                <p>Linear 1D sequence of amino acids linked by covalent peptide bonds.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">LEVEL 02</span>
+                <h3>2. Secondary Structure</h3>
+                <p>Local folding into &alpha;-helices and &beta;-sheets stabilized by backbone hydrogen bonds.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">LEVEL 03</span>
+                <h3>3. Tertiary Structure</h3>
+                <p>Complete 3D fold of a single polypeptide chain driven by hydrophobic core burial.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">LEVEL 04</span>
+                <h3>4. Quaternary Structure</h3>
+                <p>Multi-subunit 3D protein assembly (e.g., Hemoglobin's 2 &alpha; and 2 &beta; chains).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 11: EXPERIMENTAL VS ALPHAFOLD -->
+    <section class="slide">
+        <div class="slide-meta">
+            <span class="section-tag">Section 4 &bull; Structural Biology Revolution</span>
+            <span class="slide-num">Slide 11 / 12</span>
+        </div>
+        <h2>Experimental Methods vs. AlphaFold</h2>
+        <div class="grid-2">
+            <div class="info-card">
+                <span class="step-badge">GOLD STANDARD</span>
+                <h3>X-Ray &amp; Cryo-EM</h3>
+                <p>Determines experimental atomic coordinates directly from crystallized or frozen proteins; high precision, but slow and costly.</p>
+            </div>
+            <div class="info-card">
+                <span class="step-badge">DEEP LEARNING AI</span>
+                <h3>AlphaFold</h3>
+                <p>Predicts 3D atomic coordinates directly from amino acid sequence in minutes using evolutionary co-variation and neural networks.</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.1rem; color: var(--cyan);">AlphaFold pLDDT Confidence Scale (0–100)</h3>
+        <div class="plddt-row plddt-vhigh">
+            <span>Dark Blue (&gt; 90) &mdash; Very High Confidence</span>
+            <span>Backbone &amp; side chains reliable; trust active-site geometry</span>
+        </div>
+        <div class="plddt-row plddt-conf">
+            <span>Light Blue (70 – 90) &mdash; Confident</span>
+            <span>Backbone fold reliable; side-chain rotamers may vary</span>
+        </div>
+        <div class="plddt-row plddt-low">
+            <span>Yellow (50 – 70) &mdash; Low Confidence</span>
+            <span>Approximate fold may be correct; treat specific contacts cautiously</span>
+        </div>
+        <div class="plddt-row plddt-vlow">
+            <span>Orange / Red (&lt; 50) &mdash; Very Low Confidence</span>
+            <span>Likely intrinsically disordered region; do not use for drug docking</span>
+        </div>
+    </section>
+
+    <!-- SLIDE 12: SUMMARY & NEXT STEPS -->
+    <section class="slide">
+        <div class="slide-meta">
+            <span class="section-tag">Module 1 Summary</span>
+            <span class="slide-num">Slide 12 / 12</span>
+        </div>
+        <h2>Sequence Dictates Structure, Structure Dictates Function</h2>
+        <p class="lead">You now have the conceptual toolkit to trace biological information from raw FASTA nucleotides to 3D atomic surfaces. Proceed to the hands-on practical terminals below:</p>
+        <div class="cta-group">
+            <a href="https://naqib-stack.github.io/BioinfoWorkshop/module_2_wildlife_forensics.html" class="cta-btn cta-lab1">
+                Launch Practical 1: Wildlife Forensics &rarr;
+            </a>
+            <a href="https://naqib-stack.github.io/BioinfoWorkshop/module_3_medical_3d_protein_modeling.html" class="cta-btn cta-lab2">
+                Launch Practical 2: 3D Protein Modeling &rarr;
+            </a>
+            <a href="https://naqib-stack.github.io/BioinfoWorkshop/home.html" class="home-btn" style="padding: 0.75rem 1.25rem;">
+                Home
+            </a>
+        </div>
+    </section>
+
+    <!-- Slide Deck Mode Pagination -->
+    <div class="pres-controls">
+        <button id="prev-slide" class="nav-arrow" onclick="changeSlide(-1)">&larr; Previous Slide</button>
+        <span id="slide-indicator" style="font-family: 'Fira Code', monospace; font-size: 0.9rem; color: var(--text-muted);">Slide 1 of 12</span>
+        <button id="next-slide" class="nav-arrow" onclick="changeSlide(1)">Next Slide &rarr;</button>
+    </div>
+
+</main>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function setMode(mode) {
+        const btnScroll = document.getElementById("btn-scroll");
+        const btnPres = document.getElementById("btn-pres");
+
+        if (mode === "pres") {
+            document.body.classList.add("presentation-mode");
+            btnPres.classList.add("active");
+            btnScroll.classList.remove("active");
+            showSlide(currentSlide);
+        } else {
+            document.body.classList.remove("presentation-mode");
+            btnScroll.classList.add("active");
+            btnPres.classList.remove("active");
+        }
+    }
+
+    function showSlide(index) {
+        slides.forEach((s, i) => {
+            s.classList.toggle("active-slide", i === index);
+        });
+        document.getElementById("slide-indicator").innerText = `Slide ${index + 1} of ${slides.length}`;
+        document.getElementById("prev-slide").disabled = index === 0;
+        document.getElementById("next-slide").disabled = index === slides.length - 1;
+    }
+
+    function changeSlide(step) {
+        const next = currentSlide + step;
+        if (next >= 0 && next < slides.length) {
+            currentSlide = next;
+            showSlide(currentSlide);
+        }
+    }
+
+    // Keyboard arrow support in Slide Deck Mode
+    document.addEventListener("keydown", (e) => {
+        if (!document.body.classList.contains("presentation-mode")) return;
+        if (e.key === "ArrowRight") changeSlide(1);
+        if (e.key === "ArrowLeft") changeSlide(-1);
+    });
+</script>
+
+</body>
+</html>
